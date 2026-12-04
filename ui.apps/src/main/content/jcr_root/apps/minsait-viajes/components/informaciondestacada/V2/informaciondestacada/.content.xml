@@ -1,8 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+<jcr:root
+    xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
     xmlns:cq="http://www.day.com/jcr/cq/1.0"
     xmlns:jcr="http://www.jcp.org/jcr/1.0"
+    xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
     jcr:primaryType="cq:Component"
     jcr:title="Informacion Destacada V2"
-    jcr:description="Información destacada basada en Core Components"
-    componentGroup="Minsait Viajes - Content"/>
+    jcr:description="Información destacada compuesta por Core Components"
+    componentGroup="Minsait Viajes - Content">
+
+    <cq:template jcr:primaryType="nt:unstructured">
+
+        <title
+            jcr:primaryType="nt:unstructured"
+            sling:resourceType="minsait-viajes/components/title"
+            type="h2"/>
+
+        <text
+            jcr:primaryType="nt:unstructured"
+            sling:resourceType="minsait-viajes/components/text"/>
+
+        <button
+            jcr:primaryType="nt:unstructured"
+            sling:resourceType="minsait-viajes/components/button"/>
+
+        <image
+            jcr:primaryType="nt:unstructured"
+            sling:resourceType="minsait-viajes/components/image"/>
+
+    </cq:template>
+</jcr:root>

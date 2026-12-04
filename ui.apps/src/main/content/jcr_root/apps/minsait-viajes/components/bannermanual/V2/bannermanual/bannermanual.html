@@ -1,0 +1,73 @@
+<sly data-sly-use.templates="core/wcm/components/commons/v1/templates.html"></sly>
+<sly data-sly-use.banner="com.minsaitviajes.core.models.BannerAutomaticModel"></sly>
+
+<!-- MODO AUTOMÁTICO -->
+<div data-sly-test="${properties.contentMode == 'automatic' && banner.contentFound}"
+     class="banner banner--v2 banner--${properties.backgroundColor @ context='attribute'}">
+
+    <div class="banner__image" data-sly-test="${banner.image}">
+        <img src="${banner.image @ context='uri'}"
+             alt="${banner.title}"
+             class="banner__automatic-image"/>
+    </div>
+
+    <div class="banner__content">
+
+        <div class="banner__title" data-sly-test="${banner.title}">
+            <h2>${banner.title}</h2>
+        </div>
+
+        <div class="banner__description" data-sly-test="${banner.description}">
+            ${banner.description @ context='html'}
+        </div>
+
+    </div>
+</div>
+
+
+<div data-sly-test="${properties.contentMode == 'automatic' && !banner.contentFound}"
+     class="banner banner--v2">
+
+    <div class="banner__content">
+        <p>No se ha encontrado ningún Content Fragment que coincida con los criterios seleccionados.</p>
+    </div>
+</div>
+
+<!-- MODO MANUAL -->
+<div data-sly-test="${properties.contentMode != 'automatic'}"
+     class="banner banner--v2 banner--${properties.backgroundColor @ context='attribute'}">
+
+    <div class="banner__image">
+        <sly data-sly-resource="${'image' @ resourceType='minsait-viajes/components/image'}"></sly>
+    </div>
+
+    <div class="banner__content">
+
+        <div class="banner__title">
+            <sly data-sly-resource="${'title' @ resourceType='minsait-viajes/components/title'}"></sly>
+        </div>
+
+        <div class="banner__description">
+            <sly data-sly-resource="${'text' @ resourceType='minsait-viajes/components/text'}"></sly>
+        </div>
+
+        <div class="banner__buttons">
+
+            <div class="banner__button banner__button--primary"
+                 data-sly-test="${properties.numberOfButtons == '1' || properties.numberOfButtons == '2'}">
+                <sly data-sly-resource="${'button1' @ resourceType='minsait-viajes/components/button'}"></sly>
+            </div>
+
+            <div class="banner__button banner__button--secondary"
+                 data-sly-test="${properties.numberOfButtons == '2'}">
+                <sly data-sly-resource="${'button2' @ resourceType='minsait-viajes/components/button'}"></sly>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<sly data-sly-call="${templates.placeholder @ isEmpty=!properties.contentMode}"></sly>
+
+
+

@@ -10,7 +10,11 @@
             jcr:primaryType="nt:unstructured"
             sling:resourceType="minsait-viajes/components/container"
             layout="responsiveGrid">
-            
+
+            <experiencefragment-header
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="minsait-viajes/components/structure/xf-header"
+                fragmentVariationPath="/content/experience-fragments/minsait-viajes/us/en/site/header/master"/>
             <container
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="minsait-viajes/components/container"
@@ -25,6 +29,11 @@
                     editable="{Boolean}true"
                     layout="responsiveGrid"/>
             </container>
+                
+                <experiencefragment-footer
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="minsait-viajes/components/structure/xf-footer"
+                fragmentVariationPath="/content/experience-fragments/minsait-viajes/us/en/site/footer/master"/>
             
         </root>
         <cq:responsive jcr:primaryType="nt:unstructured">

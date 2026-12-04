@@ -112,3 +112,100 @@
         }
     }
 }
+
+/* ==========================================
+   INFORMACIÓN DESTACADA V2
+   ========================================== */
+
+.informacion-destacada--v2 {
+    max-width: 1200px;
+    padding: 60px 32px;
+    gap: 56px;
+
+    .informacion-destacada__tag {
+        color: #287df0;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .informacion-destacada__titulo {
+        margin-bottom: 24px;
+        font-size: clamp(28px, 3vw, 40px);
+        line-height: 1.2;
+    }
+
+    .informacion-destacada__descripcion {
+        margin-bottom: 30px;
+        font-size: 17px;
+        line-height: 1.7;
+    }
+
+    .informacion-destacada__boton {
+        padding: 0;
+        background: transparent;
+
+        .cmp-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 0 28px;
+            border: 1px solid #287df0;
+            border-radius: 3px;
+            background-color: #287df0;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+
+            &:hover {
+                background-color: #1765ce;
+                border-color: #1765ce;
+            }
+        }
+    }
+
+    .informacion-destacada__imagen-contenedor {
+        .cmp-image,
+        .cmp-image__image {
+            width: 100%;
+        }
+
+        .cmp-image__image {
+            display: block;
+            height: 340px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+    }
+
+    &.informacion-destacada--dark,
+    &.informacion-destacada--blue {
+        .informacion-destacada__tag {
+            color: #b9d5ff;
+        }
+
+        .informacion-destacada__titulo,
+        .informacion-destacada__descripcion {
+            color: #fff;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .informacion-destacada--v2 {
+        flex-direction: column;
+        gap: 28px;
+        padding: 36px 20px;
+
+        .informacion-destacada__imagen-contenedor {
+            width: 100%;
+        }
+
+        .informacion-destacada__imagen-contenedor .cmp-image__image {
+            height: 250px;
+        }
+    }
+}

@@ -1,0 +1,75 @@
+<sly data-sly-use.tagsModel="com.minsaitviajes.core.models.TagsModel"></sly>
+<sly data-sly-use.automaticModel="com.minsaitviajes.core.models.InformacionDestacadaAutomaticModel"></sly>
+
+<!-- MODO MANUAL -->
+<div data-sly-test="${properties.contentMode != 'automatic'}"
+     class="informacion-destacada informacion-destacada--v2 informacion-destacada--${properties.backgroundColor @ context='attribute'}">
+
+    <div class="informacion-destacada__contenido">
+
+        <p class="informacion-destacada__tag"
+           data-sly-list.tagTitle="${tagsModel.tagTitles}">
+            ${tagTitle}
+        </p>
+
+        <div class="informacion-destacada__titulo">
+            <sly data-sly-resource="${'title' @ resourceType='minsait-viajes/components/title'}"></sly>
+        </div>
+
+        <div class="informacion-destacada__descripcion">
+            <sly data-sly-resource="${'text' @ resourceType='minsait-viajes/components/text'}"></sly>
+        </div>
+
+        <div class="informacion-destacada__boton">
+            <sly data-sly-resource="${'button' @ resourceType='minsait-viajes/components/button'}"></sly>
+        </div>
+
+    </div>
+
+    <div class="informacion-destacada__imagen-contenedor">
+        <sly data-sly-resource="${'image' @ resourceType='minsait-viajes/components/image'}"></sly>
+    </div>
+
+</div>
+
+<!-- MODO AUTOMATICO -->
+<div data-sly-test="${properties.contentMode == 'automatic'}"
+     class="informacion-destacada informacion-destacada--v2 informacion-destacada--${properties.backgroundColor @ context='attribute'}">
+
+    <div data-sly-test="${automaticModel.contentFound}"
+         data-sly-list.fragment="${automaticModel.fragments}"
+         class="informacion-destacada__resultado">
+
+        <div class="informacion-destacada__contenido">
+
+            <p class="informacion-destacada__tag">
+                ${automaticModel.selectedTagTitle}
+            </p>
+
+            <div class="informacion-destacada__titulo">
+                <h2>${fragment.title}</h2>
+            </div>
+
+            <div class="informacion-destacada__descripcion">
+                <p>${fragment.description}</p>
+            </div>
+
+        </div>
+
+        <div class="informacion-destacada__imagen-contenedor"
+             data-sly-test="${fragment.image}">
+
+            <img src="${fragment.image @ context='uri'}"
+                 alt="${fragment.title}"
+                 class="informacion-destacada__imagen"/>
+
+        </div>
+
+    </div>
+
+    <div data-sly-test="${!automaticModel.contentFound}"
+         class="informacion-destacada__sin-resultados">
+        <p>No se han encontrado Content Fragments para el tag y tipo seleccionados.</p>
+    </div>
+
+</div>
